@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>來點 (LineDine) | 專為台灣餐飲打造的 LINE 增長引擎</title>
+    <meta name="description" content="拒絕外送平台高額抽成！來點 (LineDine) 協助餐飲老闆建立專屬 LINE 點餐系統，結合揪團點餐、會員集點、幸運抽獎，把過客變鐵粉。">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #06C755; /* LINE Green */
+            --primary-dark: #05a045;
+            --secondary: #FF8A00; /* Action Orange */
+            --dark: #1E293B;
+            --slate: #64748B;
+            --light: #F8FAFC;
+            --white: #FFFFFF;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Inter', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+        }
+
+        body {
+            color: var(--dark);
+            background-color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 5%;
+        }
+
+        .logo {
+            font-size: 1.5rem; font-weight: 800; color: var(--primary);
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .btn-cta {
+            background: var(--primary); color: white;
+            padding: 0.8rem 1.5rem; border-radius: 50px;
+            text-decoration: none; font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(6, 199, 85, 0.3);
+        }
+
+        .btn-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(6, 199, 85, 0.4);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 160px 5% 100px;
+            text-align: center;
+            background: radial-gradient(circle at top right, #f0fdf4 0%, #ffffff 50%);
+            min-height: 90vh;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .badge {
+            background: rgba(6, 199, 85, 0.1); color: var(--primary);
+            padding: 0.5rem 1.2rem; border-radius: 50px;
+            font-weight: 700; font-size: 0.9rem; margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.2; font-weight: 900; margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .hero h1 span { color: var(--primary); }
+
+        .hero p {
+            font-size: 1.25rem; color: var(--slate);
+            max-width: 800px; margin-bottom: 2.5rem;
+        }
+
+        .hero-mockup {
+            width: 100%; max-width: 1000px; margin-top: 4rem;
+            border-radius: 20px; box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+            border: 8px solid white;
+        }
+
+        /* --- Pain Points --- */
+        .pains {
+            padding: 100px 5%; background: var(--dark); color: white;
+        }
+
+        .section-tag {
+            color: var(--primary); font-weight: 800; letter-spacing: 2px;
+            text-transform: uppercase; display: block; margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem; font-weight: 800; text-align: center; margin-bottom: 4rem;
+        }
+
+        .pain-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem; max-width: 1200px; margin: 0 auto;
+        }
+
+        .pain-card {
+            background: rgba(255,255,255,0.05); padding: 2.5rem; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .pain-card i { color: #f87171; font-size: 2rem; margin-bottom: 1.5rem; }
+        .pain-card h3 { margin-bottom: 1rem; font-size: 1.5rem; }
+        .pain-card p { color: #94a3b8; }
+
+        /* --- Features --- */
+        .features { padding: 100px 5%; background: var(--light); }
+
+        .feat-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; max-width: 1200px; margin: 0 auto;
+        }
+
+        .feat-card {
+            background: white; padding: 3rem 2rem; border-radius: 24px;
+            text-align: center; transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid transparent;
+        }
+
+        .feat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(6, 199, 85, 0.1);
+        }
+
+        .feat-card .icon-box {
+            width: 80px; height: 80px; background: rgba(6, 199, 85, 0.1);
+            color: var(--primary); border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; margin: 0 auto 2rem;
+        }
+
+        .feat-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .feat-card p { color: var(--slate); font-size: 1rem; }
+
+        /* --- Case Study --- */
+        .case { padding: 100px 5%; overflow: hidden; }
+
+        .case-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; gap: 4rem;
+            background: var(--dark); border-radius: 40px; padding: 4rem;
+            color: white; position: relative;
+        }
+
+        .case-img {
+            flex: 1; border-radius: 20px; width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .case-content { flex: 1.2; }
+        .case-content h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+        .case-quote {
+            font-size: 1.2rem; font-style: italic; color: #cbd5e1;
+            margin-bottom: 2rem; padding-left: 1.5rem; border-left: 4px solid var(--primary);
+        }
+
+        .stats { display: flex; gap: 2rem; margin-top: 2rem; }
+        .stat-box { text-align: left; }
+        .stat-box h4 { font-size: 2.5rem; color: var(--primary); margin-bottom: 0.2rem; }
+        .stat-box p { font-size: 0.9rem; color: #94a3b8; }
+
+        /* --- Pricing --- */
+        .pricing { padding: 100px 5%; background: var(--light); text-align: center; }
+
+        .price-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem; max-width: 1100px; margin: 4rem auto 0;
+        }
+
+        .price-card {
+            background: white; padding: 3rem 2.5rem; border-radius: 30px;
+            text-align: left; position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .price-card.featured {
+            background: var(--dark); color: white;
+            transform: scale(1.05); z-index: 2;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+
+        .pop-tag {
+            position: absolute; top: 1.5rem; right: 1.5rem;
+            background: var(--secondary); color: white;
+            padding: 0.3rem 1rem; border-radius: 50px;
+            font-size: 0.8rem; font-weight: 800;
+        }
+
+        .price-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .price-card .cost { font-size: 3rem; font-weight: 900; margin: 1.5rem 0; }
+        .price-card .cost span { font-size: 1.2rem; font-weight: 400; color: var(--slate); }
+        .price-card.featured .cost span { color: #94a3b8; }
+
+        .price-list { list-style: none; margin-bottom: 2.5rem; }
+        .price-list li { margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+        .price-list li i { color: var(--primary); }
+
+        .btn-price {
+            display: block; text-align: center; padding: 1rem;
+            border-radius: 12px; font-weight: 800; text-decoration: none;
+            border: 2px solid var(--primary); color: var(--primary);
+            transition: all 0.3s;
+        }
+
+        .price-card.featured .btn-price {
+            background: var(--primary); color: white; border: none;
+        }
+
+        .btn-price:hover {
+            background: var(--primary); color: white;
+        }
+
+        /* --- CTA Footer --- */
+        .final-cta {
+            padding: 100px 5%; text-align: center;
+            background: linear-gradient(135deg, #06C755 0%, #05a045 100%);
+            color: white;
+        }
+
+        .final-cta h2 { font-size: 3rem; margin-bottom: 2rem; font-weight: 900; }
+        .final-cta .btn-white {
+            background: white; color: var(--primary);
+            padding: 1.2rem 3rem; border-radius: 50px;
+            font-size: 1.2rem; font-weight: 800; text-decoration: none;
+            display: inline-block; transition: transform 0.3s;
+        }
+
+        .final-cta .btn-white:hover { transform: scale(1.1); }
+
+        footer {
+            padding: 3rem 5%; background: #0f172a; color: #64748b;
+            text-align: center; border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 968px) {
+            .case-container { flex-direction: column; padding: 2rem; }
+            .hero h1 { font-size: 3rem; }
+            .price-card.featured { transform: scale(1); }
+            .stats { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header data-aos="fade-down">
+        <div class="logo">
+            <i class="fa-solid fa-rocket"></i> 來點 LineDine
+        </div>
+        <a href="#pricing" class="btn-cta">立即開始</a>
+    </header>
+
+    <section class="hero">
+        <div class="badge" data-aos="fade-down" data-aos-delay="200">
+            <i class="fa-solid fa-star"></i> 專為台灣爆單餐飲打造
+        </div>
+        <h1 data-aos="fade-up" data-aos-delay="300">
+            拒絕 30% 平台抽成！<br>
+            <span>LINE 會員增長引擎</span>
+        </h1>
+        <p data-aos="fade-up" data-aos-delay="400">
+            點餐、結帳、集點、抽獎，一次在 LINE 裡搞定。<br>
+            把外送平台的過客，變成你終身追隨的鐵粉。
+        </p>
+        <div data-aos="fade-up" data-aos-delay="500">
+            <a href="#pricing" class="btn-cta" style="font-size: 1.2rem; padding: 1.2rem 3rem;">
+                免費體驗 30 天
+            </a>
+            <p style="font-size: 0.9rem; margin-top: 1rem; color: var(--slate);">不需要信用卡，5 分鐘快速上架</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1200&auto=format&fit=crop" 
+             alt="System Preview" class="hero-mockup" data-aos="zoom-in" data-aos-delay="600">
+    </section>
+
+    <section class="pains">
+        <span class="section-tag" data-aos="fade-up">The Problems</span>
+        <h2 class="section-title" data-aos="fade-up">為什麼生意越好，老闆卻賺越少？</h2>
+        <div class="pain-grid">
+            <div class="pain-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+                <h3>平台抽成吸血</h3>
+                <p>辛苦做一份餐，被平台抽走 30%-35%，等於整天都在幫平台打工，淨利薄如紙。</p>
+            </div>
+            <div class="pain-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fa-solid fa-clock"></i>
+                <h3>爆單時段混亂</h3>
+                <p>電話接不完、畫錯單、結帳大排長龍。現場客人等太久氣噗噗，員工忙到想辭職。</p>
+            </div>
+            <div class="pain-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fa-solid fa-users-slash"></i>
+                <h3>客人吃完就走</h3>
+                <p>沒有名單、沒有數據。辦活動只能貼門口海報，根本不知道客人在哪裡，無法促成回購。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <span class="section-tag" data-aos="fade-up">Core Features</span>
+        <h2 class="section-title" data-aos="fade-up">不只是點餐，而是你的行銷大腦</h2>
+        <div class="feat-grid">
+            <div class="feat-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="icon-box"><i class="fa-solid fa-users-group"></i></div>
+                <h3>揪團點餐神器</h3>
+                <p>內建揪團連結！一人主揪，整間辦公室輕鬆選餐，訂單自動彙整到後台，業績翻倍成長。</p>
+            </div>
+            <div class="feat-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="icon-box"><i class="fa-solid fa-gift"></i></div>
+                <h3>自動化行銷模組</h3>
+                <p>集點、抽獎全自動。客人為了點數主動加入 LINE 官方帳號，自動建立你的「私域流量池」。</p>
+            </div>
+            <div class="feat-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="icon-box"><i class="fa-solid fa-credit-card"></i></div>
+                <h3>LINE Pay 無縫整合</h3>
+                <p>客人用 LINE 點餐直接付款。減少現場找零、接觸感染，大幅提升櫃檯結帳效率。</p>
+            </div>
+            <div class="feat-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="icon-box"><i class="fa-solid fa-map-location-dot"></i></div>
+                <h3>外送距離自動判定</h3>
+                <p>整合 OpenStreetMap，系統自動幫你擋掉送不到的遠單，守護你的外送品質與成本。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="case">
+        <div class="case-container" data-aos="zoom-in">
+            <div class="case-content">
+                <span class="section-tag" style="text-align: left;">Success Story</span>
+                <h2>瑞哥雞肉飯 (五股店)</h2>
+                <div class="case-quote">
+                    「以前中午接電話接到手軟，還會記錯單。導入來點系統後，客人都在路上的時候就點好了，我們只要專心出餐。不僅節省了 2 個工讀生的人力，LINE 會員數更是每個月穩定成長 15%！」
+                </div>
+                <div class="stats">
+                    <div class="stat-box">
+                        <h4>3x</h4>
+                        <p>接單出餐效率</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>0%</h4>
+                        <p>外送抽成費用</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>1000+</h4>
+                        <p>新增 LINE 會員</p>
+                    </div>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=600&auto=format&fit=crop" 
+                 alt="瑞哥雞肉飯" class="case-img">
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <span class="section-tag" data-aos="fade-up">Transparent Pricing</span>
+        <h2 class="section-title" data-aos="fade-up">把原本被抽走的錢，變回利潤</h2>
+        <div class="price-grid">
+            <div class="price-card" data-aos="fade-right">
+                <h3>基礎點餐版</h3>
+                <p>適合個人創業或剛起步的小店</p>
+                <div class="cost">$990 <span>/月</span></div>
+                <ul class="price-list">
+                    <li><i class="fa-solid fa-check"></i> LINE 無縫點餐 (自取/內用)</li>
+                    <li><i class="fa-solid fa-check"></i> 整合 LINE Pay 結帳</li>
+                    <li><i class="fa-solid fa-check"></i> 基礎接單與庫存後台</li>
+                    <li><i class="fa-solid fa-check"></i> 訂單狀態自動推播</li>
+                </ul>
+                <a href="#" class="btn-price">選擇此方案</a>
+            </div>
+            <div class="price-card featured" data-aos="fade-up">
+                <div class="pop-tag">最受歡迎</div>
+                <h3>增長版</h3>
+                <p>最適合想擺脫平台、經營熟客的店家</p>
+                <div class="cost">$1,990 <span>/月</span></div>
+                <ul class="price-list">
+                    <li><i class="fa-solid fa-check"></i> 基礎版所有功能</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>揪團點餐神器</strong></li>
+                    <li><i class="fa-solid fa-check"></i> <strong>會員集點卡系統</strong></li>
+                    <li><i class="fa-solid fa-check"></i> <strong>幸運抽獎行銷模組</strong></li>
+                    <li><i class="fa-solid fa-check"></i> 外送距離自動判定</li>
+                </ul>
+                <a href="#" class="btn-price">免費試用 30 天</a>
+            </div>
+            <div class="price-card" data-aos="fade-left">
+                <h3>企業版</h3>
+                <p>適合連鎖品牌或多店精細化管理</p>
+                <div class="cost">$3,990+ <span>/月</span></div>
+                <ul class="price-list">
+                    <li><i class="fa-solid fa-check"></i> 增長版所有功能</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>員工 GPS 考勤管理</strong></li>
+                    <li><i class="fa-solid fa-check"></i> 客人行為分析報表</li>
+                    <li><i class="fa-solid fa-check"></i> 多店數據同步</li>
+                    <li><i class="fa-solid fa-check"></i> 專屬 VIP 客服支援</li>
+                </ul>
+                <a href="#" class="btn-price">聯繫我們</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <h2 data-aos="zoom-in">把利潤主權奪回來！</h2>
+        <p style="font-size: 1.5rem; margin-bottom: 3rem; opacity: 0.9;">
+            現在加入早鳥計畫，前 10 名享「免建置費」優惠。
+        </p>
+        <a href="#pricing" class="btn-white" data-aos="fade-up">
+            立即免費預約 Demo
+        </a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 來點 (LineDine) 數位科技。專為台灣餐飲業打造的營運大腦。</p>
+        <div style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.5;">
+            * 瑞哥雞肉飯為本系統真實合作案例，數據經由該店授權展示。
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            easing: 'ease-out-quad'
+        });
+    </script>
+</body>
+</html>
