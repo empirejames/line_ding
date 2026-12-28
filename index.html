@@ -452,10 +452,29 @@
 
     <footer>
         <p>&copy; 2026 來點 (LineDine) 數位科技。專為台灣餐飲業打造的營運大腦。</p>
-        <div style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.5;">
+        <div style="margin-top: 0.75rem; font-size: 0.9rem;">
+            <a href="javascript:void(0)" onclick="openLegalModal('terms')" style="color: #94a3b8; text-decoration: none; margin: 0 0.75rem;">服務條款</a>
+            <span style="opacity: 0.3;">|</span>
+            <a href="javascript:void(0)" onclick="openLegalModal('refund')" style="color: #94a3b8; text-decoration: none; margin: 0 0.75rem;">訂閱取消與退費政策</a>
+            <span style="opacity: 0.3;">|</span>
+            <a href="javascript:void(0)" onclick="openLegalModal('privacy')" style="color: #94a3b8; text-decoration: none; margin: 0 0.75rem;">隱私權政策</a>
+        </div>
+        <div style="margin-top: 0.75rem; font-size: 0.82rem; color: #94a3b8;">
+            客服時間：週一至週五 10:00–18:00 ｜ 聯絡信箱：service@linedine.tw（請替換為您的實際信箱與電話）
+        </div>
+        <div style="margin-top: 0.75rem; font-size: 0.8rem; opacity: 0.5;">
             * 瑞哥雞肉飯為本系統真實合作案例，數據經由該店授權展示。
         </div>
     </footer>
+
+    <!-- 條款與政策彈窗 -->
+    <div id="legal-modal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); z-index: 9999; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div style="background: #fff; color: var(--dark); max-width: 680px; width: 100%; max-height: 82vh; border-radius: 16px; padding: 2rem; overflow-y: auto; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.25);">
+            <button onclick="closeLegalModal()" aria-label="關閉" style="position: absolute; top: 1rem; right: 1.25rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--slate);">&times;</button>
+            <h3 id="legal-modal-title" style="font-size: 1.35rem; margin-bottom: 1rem; color: var(--dark);"></h3>
+            <div id="legal-modal-body" style="font-size: 0.95rem; line-height: 1.8; color: #334155;"></div>
+        </div>
+    </div>
 
     <!-- AOS JS -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -464,6 +483,51 @@
             duration: 800,
             once: true,
             easing: 'ease-out-quad'
+        });
+
+        const legalDocs = {
+            terms: {
+                title: '來點 (LineDine) 服務條款',
+                body: `
+                    <p><strong>1. 服務內容：</strong>本服務提供餐飲店家專屬之 LINE 線上點餐網頁、訂單管理後台、行銷集點與出單機列印串接軟體服務（SaaS），均以新台幣計價（基礎版 $495/月、增長版 $995/月、企業版 $1,950+/月）。</p>
+                    <p style="margin-top:0.75rem;"><strong>2. 計費與不限單量：</strong>系統採月繳訂閱制，各方案皆不限每月訂單數量，免收建置費。出單機等硬體設備不強制綁約購買，店家可沿用既有相容設備或自行選配。</p>
+                    <p style="margin-top:0.75rem;"><strong>3. 帳號與使用責任：</strong>店家應妥善保管後台管理帳號，並確保販售餐點內容與價格符合中華民國相關法規。若因店家端網路斷線、電腦關機或出單機缺紙導致無法出單，本公司將協助排查，但不負擔營業損失賠償責任。</p>
+                    <p style="margin-top:0.75rem;"><strong>4. 欠費與暫停服務：</strong>若採信用卡定期定額扣款失敗（如卡片過期或額度不足），經通知後 7 日內未完成補繳，系統得暫停該店家之點餐接單功能，待款項結清後立即恢復。</p>
+                `
+            },
+            refund: {
+                title: '訂閱取消與退費政策',
+                body: `
+                    <p><strong>1. 免費試用與續訂：</strong>新簽約店家可依方案享有試用體驗；試用期結束或正式訂閱後，將依約定扣款日每月自動扣款。</p>
+                    <p style="margin-top:0.75rem;"><strong>2. 取消訂閱方式：</strong>本服務不綁長期合約，您可隨時透過官方 LINE 客服申請取消下期續訂。請於「下次扣款日前至少 3 個工作天」提出申請，即可終止下個月扣款。</p>
+                    <p style="margin-top:0.75rem;"><strong>3. 退費原則：</strong>本服務屬線上軟體開通服務，當期已扣款且系統已開通啟用之月費，恕不按日比例退費；取消後您仍可使用至當期計費週期結束為止。</p>
+                    <p style="margin-top:0.75rem;"><strong>4. 重複扣款處理：</strong>如因系統或金流異常導致重複扣款，經確認後將於 7 個工作天內全額退還溢收金額。</p>
+                `
+            },
+            privacy: {
+                title: '隱私權政策',
+                body: `
+                    <p><strong>1. 資料蒐集目的：</strong>來點 (LineDine) 僅於提供點餐系統服務、訂單推播通知、帳務核對與客服聯繫之必要範圍內，蒐集店家及消費者之聯絡資訊（如姓名、電話、外送地址、LINE 識別碼）。</p>
+                    <p style="margin-top:0.75rem;"><strong>2. 信用卡資訊安全：</strong>本服務之信用卡定期定額交易皆委由合法第三方金流平台（如藍新金流 / 綠界科技）加密處理，本公司系統不會儲存、留存您的完整信用卡卡號或安全碼。</p>
+                    <p style="margin-top:0.75rem;"><strong>3. 資料保護與刪除：</strong>我們不會將客戶資料販售或提供予無關之第三方。店家終止服務後，可向客服申請匯出或刪除店內專屬資料。</p>
+                `
+            }
+        };
+
+        function openLegalModal(type) {
+            const doc = legalDocs[type];
+            if (!doc) return;
+            document.getElementById('legal-modal-title').textContent = doc.title;
+            document.getElementById('legal-modal-body').innerHTML = doc.body;
+            document.getElementById('legal-modal').style.display = 'flex';
+        }
+
+        function closeLegalModal() {
+            document.getElementById('legal-modal').style.display = 'none';
+        }
+
+        document.getElementById('legal-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeLegalModal();
         });
     </script>
 </body>
